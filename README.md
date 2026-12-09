@@ -171,9 +171,10 @@ Alur yang disarankan:
 
 ## Roadmap
 
-- [x] **v1.0** — Profil workshop, katalog tarif, galeri, zona antar-jemput, dan integrasi WhatsApp.
-- [ ] **v1.1** — Formulir reservasi terstruktur sebelum diarahkan ke WhatsApp.
-- [ ] **v2.0** — Pelacakan status pengerjaan sepatu (*order tracker*).
+- [x] **v1.0** — Rilis perdana: profil workshop, katalog tarif, galeri, zona antar-jemput, dan integrasi WhatsApp.
+- [ ] **v2.0** — Pembaruan desain UI/UX menyeluruh (menggantikan tampilan v1.0).
+- [ ] **v2.1** — Formulir reservasi terstruktur sebelum diarahkan ke WhatsApp.
+- [ ] **v3.0** — Pelacakan status pengerjaan sepatu (*order tracker*).
 
 ---
 
