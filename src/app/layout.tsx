@@ -11,9 +11,9 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sinisudah-kusikat-web.vercel.app"),
-  title: "Sinisudah.Kusikat — Jasa Cuci & Perawatan Sepatu Manual Balikpapan",
+  title: "Sinisudah.Kusikat — Jasa Cuci Sepatu, Tas & Topi Manual Balikpapan",
   description:
-    "Jasa cuci sepatu di Balikpapan untuk sneakers, suede, sepatu kulit, dan boots. Setiap sepatu dibersihkan secara manual dengan teliti menggunakan cairan pembersih yang disesuaikan dengan jenis bahan. Buka Selasa–Minggu, pukul 17.00–22.00 WITA.",
+    "Jasa cuci manual di Balikpapan untuk sepatu (sneakers, suede, kulit, boots) serta tas dan topi. Setiap barang dibersihkan secara manual dengan teliti menggunakan cairan pembersih khusus bahan. Buka Selasa–Minggu, pukul 17.00–22.00 WITA.",
   keywords: [
     "sinisudah kusikat",
     "sinisudah.kusikat",
@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     "cuci sepatu balikpapan",
     "jasa cuci sepatu balikpapan",
     "laundry sepatu balikpapan",
+    "cuci tas balikpapan",
+    "laundry tas balikpapan",
+    "cuci topi balikpapan",
     "deep clean sepatu balikpapan",
     "fast clean sepatu balikpapan",
     "unyellowing balikpapan",
@@ -34,9 +37,9 @@ export const metadata: Metadata = {
     canonical: "https://sinisudah-kusikat-web.vercel.app",
   },
   openGraph: {
-    title: "Sinisudah.Kusikat — Jasa Cuci & Perawatan Sepatu Manual Balikpapan",
+    title: "Sinisudah.Kusikat — Jasa Cuci Sepatu, Tas & Topi Manual Balikpapan",
     description:
-      "Jasa cuci sepatu di Balikpapan untuk sneakers, suede, sepatu kulit, dan boots. Bersih tuntas manual dengan chemical khusus material.",
+      "Jasa cuci manual di Balikpapan untuk sepatu (sneakers, suede, kulit, boots), tas, dan topi. Bersih tuntas manual dengan chemical khusus material.",
     url: "https://sinisudah-kusikat-web.vercel.app",
     siteName: "Sinisudah.Kusikat",
     images: [
@@ -59,7 +62,7 @@ const jsonLd = {
   alternateName: "Sinisudah Kusikat Balikpapan",
   image: "https://sinisudah-kusikat-web.vercel.app/assets/images/logo.png",
   description:
-    "Jasa cuci dan perawatan sepatu manual di Balikpapan untuk sneakers, suede, kulit, dan boots.",
+    "Jasa cuci dan perawatan manual di Balikpapan untuk sepatu (sneakers, suede, kulit, boots), tas, dan topi.",
   url: "https://sinisudah-kusikat-web.vercel.app",
   telephone: "+6285348085177",
   priceRange: "Rp35.000 - Rp125.000",

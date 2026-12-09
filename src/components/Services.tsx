@@ -79,7 +79,7 @@ export function Services() {
             <span className="italic font-extrabold text-red-800 mr-1.5">
               pilih sesuai kebutuhan &darr;
             </span>
-            Formula chemical khusus disesuaikan dengan jenis bahan canvas, suede, leather, knit, dan boots
+            Formula chemical khusus disesuaikan dengan jenis bahan canvas, suede, leather, knit, boots — termasuk tas &amp; topi
           </p>
         </div>
 
@@ -183,8 +183,88 @@ export function Services() {
           ))}
         </div>
 
-        <div className="bg-white border-2 border-ink rounded-md p-4 sm:p-5 text-center mt-9 text-sm sm:text-base text-gray-800 shadow-neo-sm max-w-[65ch] mx-auto">
-          Catatan: Estimasi waktu di atas adalah patokan umum. Estimasi final akan dikonfirmasi admin saat serah terima sepatu sesuai antrean.
+        {/* Layanan Tambahan: Cuci Tas & Topi (Tarif via WhatsApp Admin) */}
+        <div
+          id="tas-topi"
+          className="reveal relative mt-10 bg-white border-2.5 border-ink rounded-xl p-6 sm:p-8 shadow-neo-md hover:-translate-y-0.5 hover:shadow-neo-lg transition-all duration-300 ease-bounce-pop"
+        >
+          {/* Floating Half-In / Half-Out Sticker Badge */}
+          <div className="absolute -top-3.5 left-6 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border-2 border-ink shadow-neo-xs font-black text-sm z-20 select-none bg-yellow-pop text-ink">
+            <span className="w-2 h-2 rounded-full border border-ink bg-brand-red animate-pulse" />
+            <span>Kini Tersedia</span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-6 items-center pt-1">
+            <div>
+              <h3 className="text-xl sm:text-2xl font-black text-ink uppercase tracking-tight mb-1">
+                CUCI TAS &amp; TOPI.
+              </h3>
+              <div className="text-lg sm:text-xl font-black text-brand-red tracking-tight mb-3">
+                Cek Tarif &amp; Estimasi via WhatsApp
+              </div>
+              <p className="text-base text-ink leading-relaxed mb-4 max-w-[65ch]">
+                Selain sepatu, Sinisudah.Kusikat kini juga melayani perawatan cuci manual untuk berbagai jenis{" "}
+                <strong className="font-extrabold">tas</strong> dan{" "}
+                <strong className="font-extrabold">topi</strong>. Kirimkan foto barang via WhatsApp untuk pengecekan bahan, tarif pasti, dan estimasi pengerjaan langsung dari admin.
+              </p>
+
+              <div className="flex flex-wrap gap-2">
+                <span className="inline-flex items-center gap-1.5 bg-[#FAF6EB] border-2 border-ink rounded-full px-3 py-1 text-sm font-extrabold text-ink shadow-neo-xs">
+                  <span className="w-2 h-2 rounded-full bg-brand-red border border-ink shrink-0" />
+                  Tas: Ransel, Sling Bag, Totebag, dll.
+                </span>
+                <span className="inline-flex items-center gap-1.5 bg-[#FAF6EB] border-2 border-ink rounded-full px-3 py-1 text-sm font-extrabold text-ink shadow-neo-xs">
+                  <span className="w-2 h-2 rounded-full bg-yellow-pop border border-ink shrink-0" />
+                  Topi: Baseball Cap, Snapback, Bucket Hat, dll.
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
+              <a
+                href={`https://wa.me/6285348085177?text=${encodeURIComponent(
+                  "Halo Sinisudah.Kusikat, saya ingin berkonsultasi mengenai layanan dan harga cuci tas. Boleh info lebih lanjut?"
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonVariants({ variant: "brand", size: "full" }),
+                  "text-sm sm:text-base font-black px-4 py-3 flex items-center justify-center gap-2.5"
+                )}
+              >
+                <span>Konsultasi Cuci Tas</span>
+                <span
+                  className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-sm font-black border border-ink shadow-neo-xs bg-white text-ink"
+                  aria-hidden="true"
+                >
+                  &rarr;
+                </span>
+              </a>
+              <a
+                href={`https://wa.me/6285348085177?text=${encodeURIComponent(
+                  "Halo Sinisudah.Kusikat, saya ingin berkonsultasi mengenai layanan dan harga cuci topi. Boleh info lebih lanjut?"
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonVariants({ variant: "yellow", size: "full" }),
+                  "text-sm sm:text-base font-black px-4 py-3 flex items-center justify-center gap-2.5"
+                )}
+              >
+                <span>Konsultasi Cuci Topi</span>
+                <span
+                  className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-sm font-black border border-ink shadow-neo-xs bg-white text-ink"
+                  aria-hidden="true"
+                >
+                  &rarr;
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white border-2 border-ink rounded-md p-4 sm:p-5 text-center mt-8 text-sm sm:text-base text-gray-800 shadow-neo-sm max-w-[65ch] mx-auto">
+          Catatan: Estimasi waktu di atas adalah patokan umum. Estimasi final (termasuk tarif layanan cuci tas &amp; topi) akan dikonfirmasi admin saat konsultasi atau serah terima barang.
         </div>
       </div>
     </section>

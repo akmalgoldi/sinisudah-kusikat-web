@@ -4,6 +4,7 @@ export function Ticker() {
   const tickerItems = [
     "Sinisudah.Kusikat Balikpapan",
     "Cuci Sepatu Manual Teliti",
+    "Kini Bisa Cuci Tas & Topi",
     "Gratis Antar-Jemput 1–3 KM",
     "Formula Khusus Material",
     "Pengeringan Suhu Ruang Aman",

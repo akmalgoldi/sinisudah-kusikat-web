@@ -87,7 +87,7 @@ export function Header() {
   });
 
   const waUrl =
-    "https://wa.me/6285348085177?text=Halo%20Sinisudah.Kusikat%2C%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20cuci%20sepatu.";
+    "https://wa.me/6285348085177?text=Halo%20Sinisudah.Kusikat%2C%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20cuci%20sepatu%2C%20tas%2C%20atau%20topi.";
 
   const navLinks = [
     { href: "#layanan", label: "Layanan" },
@@ -200,8 +200,9 @@ export function Header() {
               <span className="text-[15px] min-[380px]:text-base sm:text-xl font-black text-ink tracking-tight whitespace-nowrap">
                 SINISUDAH<span className="text-brand-red">.KUSIKAT</span>
               </span>
-              <span className="text-[10px] sm:text-[11px] font-bold text-gray-600 tracking-tight mt-0.5">
-                Workshop &bull; Balikpapan
+              <span className="text-[10px] sm:text-[11px] font-bold text-gray-600 tracking-tight mt-0.5 whitespace-nowrap">
+                <span className="sm:hidden">Sepatu &bull; Tas &bull; Topi</span>
+                <span className="hidden sm:inline">Sepatu, Tas &amp; Topi &bull; Balikpapan</span>
               </span>
             </div>
           </Link>

@@ -108,7 +108,7 @@ export function Hero() {
   }, []);
 
   const waUrl =
-    "https://wa.me/6285348085177?text=Halo%20Sinisudah.Kusikat%2C%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20cuci%20sepatu.";
+    "https://wa.me/6285348085177?text=Halo%20Sinisudah.Kusikat%2C%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20cuci%20sepatu%2C%20tas%2C%20atau%20topi.";
 
   return (
     <section
@@ -144,7 +144,11 @@ export function Hero() {
 
           {/* Value Proposition Description */}
           <p className="text-base sm:text-lg text-ink font-medium leading-relaxed max-w-[52ch]">
-            Layanan cuci sepatu manual di Balikpapan untuk sneakers, suede, kulit, dan boots. Setiap sepatu dibersihkan dengan metode yang disesuaikan dengan jenis bahan dan kondisinya.
+            Layanan cuci manual di Balikpapan untuk sepatu (sneakers, suede, kulit, boots) — kini juga melayani{" "}
+            <strong className="font-black underline decoration-2 decoration-brand-red underline-offset-2">
+              cuci tas &amp; topi
+            </strong>
+            . Setiap barang dibersihkan sesuai jenis bahan dan kondisinya.
           </p>
 
           {/* Mobile-Only Sneaker Lookbook: Positioned directly under description */}

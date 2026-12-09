@@ -13,8 +13,8 @@ export function Faq() {
       a: "Tidak. Kami tidak pernah merendam sepatu di dalam air atau mencuci menggunakan deterjen pakaian keras yang merusak lem. Kami juga tidak menjemur sepatu langsung di bawah terik matahari, melainkan menggunakan metode pengeringan suhu ruang yang aman untuk mencegah keretakan material dan oksidasi yellowing.",
     },
     {
-      q: "Bagaimana cara konsultasi kondisi sepatu sebelum memesan layanan?",
-      a: "Sangat mudah! Anda cukup mengambil foto sepatu Anda (bagian atas, samping, dan sol yang kotor) lalu mengirimkannya ke nomor WhatsApp resmi kami. Tim kami akan segera menganalisis tingkat kekotoran, merekomendasikan jenis paket pembersihan yang paling tepat, serta mengonfirmasi estimasi biayanya.",
+      q: "Bagaimana cara konsultasi kondisi sepatu, tas, atau topi sebelum memesan layanan?",
+      a: "Sangat mudah! Anda cukup mengambil foto sepatu, tas, atau topi Anda (termasuk bagian yang kotor) lalu mengirimkannya ke nomor WhatsApp resmi kami. Tim kami akan segera menganalisis tingkat kekotoran, merekomendasikan layanan yang paling tepat, serta mengonfirmasi estimasi biayanya.",
     },
     {
       q: "Bagaimana ketentuan layanan Pick-up & Delivery (Antar-Jemput)?",
@@ -23,6 +23,10 @@ export function Faq() {
     {
       q: "Berapa lama estimasi pengerjaan cuci sepatu saya?",
       a: "Gambaran umum estimasi waktu adalah 1–2 hari untuk layanan Fast Clean dan 2–4 hari untuk Deep Clean. Untuk paket Unyellowing dan Repaint khusus, estimasi final akan diinformasikan dan dikonfirmasi langsung oleh admin saat hendak menyerahkan sepatu sesuai antrean dan tingkat kebutuhan pengerjaan.",
+    },
+    {
+      q: "Apakah Sinisudah.Kusikat juga menerima cuci tas dan topi?",
+      a: "Ya! Selain sepatu, kami juga melayani cuci manual untuk berbagai jenis tas (ransel, sling bag, totebag, hingga bahan kanvas atau kulit) dan topi (baseball cap, snapback, bucket hat, dan lainnya). Untuk informasi tarif dan estimasi pengerjaan, silakan kirimkan foto tas atau topi Anda via WhatsApp agar langsung dicek dan dikonfirmasi oleh admin.",
     },
   ];
 

@@ -3,13 +3,14 @@ import Link from "next/link";
 
 export function Footer() {
   const waUrl =
-    "https://wa.me/6285348085177?text=Halo%20Sinisudah.Kusikat%2C%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20cuci%20sepatu.";
+    "https://wa.me/6285348085177?text=Halo%20Sinisudah.Kusikat%2C%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20cuci%20sepatu%2C%20tas%2C%20atau%20topi.";
   const mapsUrl =
     "https://www.google.com/maps/search/?api=1&query=-1.200306,116.850389";
 
   const tickerItems = [
     "Sinisudah.Kusikat Balikpapan",
     "Cuci Sepatu Manual Teliti",
+    "Kini Bisa Cuci Tas & Topi",
     "Gratis Antar-Jemput 1–3 KM",
     "Formula Khusus Material",
     "Pengeringan Suhu Ruang Aman",
@@ -80,7 +81,7 @@ export function Footer() {
                   </span>
                 </Link>
                 <p className="text-xs sm:text-sm font-bold text-gray-700 mt-1">
-                  Workshop Cuci &amp; Perawatan Sepatu Manual &bull; Balikpapan
+                  Workshop Cuci Sepatu, Tas &amp; Topi Manual &bull; Balikpapan
                 </p>
               </div>
             </div>
@@ -135,7 +136,7 @@ export function Footer() {
               </div>
 
               <p className="text-xs font-bold text-gray-700 mt-3 bg-[#FAF6EB] border-2 border-ink rounded-[6px] px-2.5 py-1.5">
-                Drop-off sepatu langsung diterima saat jam buka operasional.
+                Drop-off sepatu, tas, &amp; topi langsung diterima saat jam buka operasional.
               </p>
             </div>
 
