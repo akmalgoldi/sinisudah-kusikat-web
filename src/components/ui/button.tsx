@@ -3,32 +3,32 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-black transition-all duration-200 ease-bounce-pop border-2.5 border-ink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 select-none",
+  "inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-bold tracking-tight transition-all duration-150 border-[1.5px] border-[#3E0B0D] shadow-[3px_3px_0_#3E0B0D] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EB9326] focus-visible:ring-offset-2 focus-visible:ring-offset-[#DBCC95] hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#3E0B0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:pointer-events-none disabled:opacity-50 select-none",
   {
     variants: {
       variant: {
         primary:
-          "bg-ink text-white shadow-neo hover:bg-brand-red hover:text-white hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-neo-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-neo-xs",
+          "bg-[#6E0F12] text-[#F4ECCB] hover:bg-[#D12225]",
         brand:
-          "bg-brand-red text-white shadow-neo hover:bg-ink hover:text-white hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-neo-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-neo-xs",
+          "bg-[#D12225] text-[#F4ECCB] hover:bg-[#6E0F12]",
+        amber:
+          "bg-[#EB9326] text-[#3E0B0D] hover:bg-[#E08B22]",
         secondary:
-          "bg-white text-ink shadow-neo hover:bg-yellow-pop hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-neo-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-neo-xs",
-        yellow:
-          "bg-yellow-pop text-ink shadow-neo hover:bg-white hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-neo-lg active:translate-x-[2px] active:translate-y-[2px] active:shadow-neo-xs",
-        footer:
-          "bg-yellow-pop text-ink shadow-neo-dark hover:bg-white hover:-translate-x-[2px] hover:-translate-y-[2px] active:translate-x-[2px] active:translate-y-[2px] border-2 border-ink",
-        header:
-          "bg-yellow-pop text-ink shadow-neo-xs hover:bg-white hover:-translate-x-[1.5px] hover:-translate-y-[1.5px] active:translate-x-[1.5px] active:translate-y-[1.5px] border-2 border-ink py-1.5 px-3.5 text-sm",
+          "bg-[#F4ECCB] text-[#3E0B0D] hover:bg-[#E8DCB0]",
+        cream:
+          "bg-[#E8DCB0] text-[#3E0B0D] hover:bg-[#F4ECCB]",
+        inverted:
+          "bg-[#F4ECCB] text-[#D12225] hover:bg-[#E8DCB0]",
       },
       size: {
-        default: "min-h-[48px] px-6 py-2.5 text-base",
-        sm: "h-9 min-[380px]:h-10 px-3.5 py-1 text-sm",
-        lg: "min-h-[50px] sm:min-h-[52px] px-7 py-3 text-base sm:text-lg",
-        full: "w-full min-h-[48px] px-4 py-2.5 text-base",
+        default: "min-h-[46px] px-5 py-2 text-sm sm:text-base",
+        sm: "h-9 min-[380px]:h-10 px-3.5 py-1 text-xs sm:text-sm",
+        lg: "min-h-[48px] sm:min-h-[52px] px-6 py-2.5 text-sm sm:text-base",
+        full: "w-full min-h-[48px] px-5 py-2.5 text-sm sm:text-base",
       },
     },
     defaultVariants: {
-      variant: "primary",
+      variant: "brand",
       size: "default",
     },
   }

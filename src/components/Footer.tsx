@@ -1,47 +1,49 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { MarqueeSeparator } from "@/components/Ticker";
+import { CopyPill } from "@/components/CopyPill";
+import { DEFAULT_WA_URL, WORKSHOP_CONTACT } from "@/lib/workshop";
+import { GroovySunburst, RetroArrow } from "@/components/VintageDecor";
 
 export function Footer() {
-  const waUrl =
-    "https://wa.me/6285348085177?text=Halo%20Sinisudah.Kusikat%2C%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20cuci%20sepatu%2C%20tas%2C%20atau%20topi.";
-  const mapsUrl =
-    "https://www.google.com/maps/search/?api=1&query=-1.200306,116.850389";
+  const waUrl = DEFAULT_WA_URL;
+  const mapsUrl = WORKSHOP_CONTACT.mapsUrl;
 
   const tickerItems = [
-    "Sinisudah.Kusikat Balikpapan",
-    "Cuci Sepatu Manual Teliti",
-    "Kini Bisa Cuci Tas & Topi",
+    "Cuci Manual Tanpa Mesin",
     "Gratis Antar-Jemput 1–3 KM",
-    "Formula Khusus Material",
-    "Pengeringan Suhu Ruang Aman",
+    "Sikat Lembut Sesuai Bahan",
+    "Bisa Cuci Tas & Topi",
+    "Buka Selasa–Minggu 17.00–22.00",
+    "Sinisudah.Kusikat Balikpapan",
   ];
 
-  const quickLinks = [
-    { label: "Layanan & Harga", href: "#layanan" },
-    { label: "Keunggulan", href: "#keunggulan" },
-    { label: "Galeri Hasil", href: "#galeri" },
-    { label: "Ulasan Pelanggan", href: "#testimoni" },
-    { label: "Info Antar-Jemput", href: "#antar-jemput" },
-    { label: "Tanya Jawab (FAQ)", href: "#faq" },
-  ];
+  const scrollToTop = () => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+  };
 
   return (
     <footer
       id="kontak"
-      className="bg-brand-red bg-neo-dots-strong text-ink border-t-3 border-ink w-full overflow-hidden"
+      className="relative z-10 bg-vintage-red-stripes text-[#F4ECCB] border-t border-[#3E0B0D] w-full overflow-hidden"
     >
-      {/* Neubrutalist Yellow Ticker Strip with proper spacing */}
+      {/* Footer Top Marquee */}
       <div
-        className="bg-yellow-pop text-ink border-b-3 border-ink py-2.5 overflow-hidden select-none"
+        className="ticker-wrap relative z-10 bg-[#6E0F12] text-[#F4ECCB] border-b border-[#3E0B0D] py-2.5 overflow-hidden select-none"
         aria-hidden="true"
       >
-        <div className="animate-ticker flex items-center whitespace-nowrap text-xs sm:text-sm font-black">
+        <div className="animate-ticker flex items-center whitespace-nowrap text-xs sm:text-sm font-semibold uppercase tracking-[0.08em]">
           {[0, 1].map((groupIndex) => (
             <div key={groupIndex} className="flex items-center shrink-0">
               {tickerItems.map((item, idx) => (
                 <span key={idx} className="inline-flex items-center">
-                  <span className="px-3 sm:px-4">{item}</span>
-                  <span className="inline-block w-2 h-2 bg-brand-red border-2 border-ink rotate-45" />
+                  <span className="px-4">{item}</span>
+                  <MarqueeSeparator index={idx} />
                 </span>
               ))}
             </div>
@@ -49,238 +51,208 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Main Footer Content Container */}
-      <div className="max-w-[1140px] mx-auto px-3.5 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-20 lg:pb-10">
-        {/* High-Contrast Neubrutalist Dossier Board */}
-        <div className="reveal bg-[#FAF6EB] bg-neo-dots text-ink border-3 border-ink rounded-[12px] p-4 sm:p-6 lg:p-8 shadow-[6px_6px_0px_0px_#111111]"> {/* taste-skill-ignore */}
-          {/* Top Brand Header Strip */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b-2 border-ink">
-            <div className="flex items-start sm:items-center gap-3">
-              <Link
-                href="#hero"
-                aria-label="Sinisudah.Kusikat Beranda"
-                className="w-12 h-12 rounded-[8px] border-2 border-ink bg-white flex items-center justify-center shrink-0 shadow-[2px_2px_0px_0px_#111111] hover:-translate-y-0.5 transition-transform" /* taste-skill-ignore */
-              >
+      <GroovySunburst variant="red" className="opacity-75" />
+      {/* Essential Workshop Info Footer Card (Always opacity-100, never hidden) */}
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pt-8 sm:pt-12 pb-5 relative z-10">
+        <div className="bento-master relative !p-5 sm:!p-7">
+          {/* Brand Row */}
+          <div className="flex items-center pb-5 mb-5 border-b border-[#3E0B0D]/20">
+            <Link
+              href="/"
+              aria-label="Sinisudah.Kusikat Beranda"
+              className="group inline-flex items-center gap-3.5 min-h-[44px] w-fit focus:outline-none"
+            >
+              <span className="w-11 h-11 rounded-full border-[1.5px] border-[#3E0B0D] bg-[#F4ECCB] shadow-retro-xs flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                 <img
-                  src="/assets/images/logo.png"
+                  src="/assets/images/logo-sm.png"
                   alt="Logo Sinisudah.Kusikat"
-                  className="w-9 h-9 object-contain"
-                  width={36}
-                  height={36}
+                  className="w-8 h-8 object-contain"
+                  width={32}
+                  height={32}
                 />
-              </Link>
-
-              <div className="flex flex-col">
-                <Link
-                  href="#hero"
-                  className="inline-flex flex-wrap items-center gap-1.5 text-base sm:text-xl font-black tracking-tight text-ink leading-none"
-                >
-                  <span>SINISUDAH</span>
-                  <span className="bg-brand-red text-white px-1.5 py-0.5 rounded-[5px] border-2 border-ink text-xs sm:text-sm shadow-[1.5px_1.5px_0px_0px_#111111]"> {/* taste-skill-ignore */}
-                    .KUSIKAT
+              </span>
+              <span className="flex flex-col justify-center">
+                <span className="flex items-start gap-1">
+                  <span
+                    className="font-display font-normal text-xl sm:text-[24px] tracking-[-0.01em] text-[#D12225] leading-none"
+                    style={{ textShadow: "1.5px 1.5px 0px #3E0B0D" }}
+                  >
+                    Sinisudah.Kusikat
                   </span>
-                </Link>
-                <p className="text-xs sm:text-sm font-bold text-gray-700 mt-1">
-                  Workshop Cuci Sepatu, Tas &amp; Topi Manual &bull; Balikpapan
-                </p>
-              </div>
-            </div>
-
-            {/* Brutalist Feature Stamps */}
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <span className="inline-flex items-center gap-1.5 bg-white border-2 border-ink rounded-[6px] px-2.5 py-1 text-xs font-black text-ink shadow-[2px_2px_0px_0px_#111111]"> {/* taste-skill-ignore */}
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-ink" />
-                100% Handwash
+                  <span className="text-[10px] font-bold text-[#6E0F12]/80 mt-0.5 leading-none">
+                    &reg;
+                  </span>
+                </span>
+                <span className="text-xs sm:text-sm text-[#6E0F12] mt-1 leading-snug font-medium">
+                  Cuci Sepatu, Tas &amp; Topi Manual &bull; {WORKSHOP_CONTACT.address}
+                </span>
               </span>
-              <span className="inline-flex items-center gap-1.5 bg-yellow-pop border-2 border-ink rounded-[6px] px-2.5 py-1 text-xs font-black text-ink shadow-[2px_2px_0px_0px_#111111]"> {/* taste-skill-ignore */}
-                <span className="w-2.5 h-2.5 rounded-full bg-brand-red border-2 border-ink" />
-                Free Pickup 1–3 KM
-              </span>
-            </div>
+            </Link>
           </div>
 
-          {/* 3-Column Mobile-First Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
-            {/* Card 1: Jadwal Operasional Workshop */}
-            <div className="cascade-item bg-white border-2 border-ink rounded-[8px] p-4 flex flex-col justify-between shadow-[3px_3px_0px_0px_#111111]"> {/* taste-skill-ignore */}
+          {/* 3 Clean Essential Info Columns */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+            {/* Jam Operasional */}
+            <div className="bento-module !p-4 sm:!p-5 flex flex-col justify-between gap-3">
               <div>
-                <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b-2 border-ink">
-                  <h4 className="inline-flex items-center gap-1.5 text-sm font-black text-ink">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-ink" />
-                    Jadwal Workshop
-                  </h4>
-                  <span className="bg-ink text-yellow-pop text-xs font-black px-2 py-0.5 rounded-[4px]">
+                <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#3E0B0D]/20">
+                  <h3 className="font-retro text-xs sm:text-sm font-bold text-[#D12225] uppercase tracking-[0.04em]">
+                    Jam Buka Workshop
+                  </h3>
+                  <span className="retro-tag-amber text-[10px] px-2.5 py-0.5">
                     WITA
                   </span>
                 </div>
-
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center justify-between gap-2 bg-[#FAF6EB] border-2 border-ink rounded-[6px] px-3 py-2">
-                    <span className="text-xs sm:text-sm font-extrabold text-ink">
-                      Selasa &ndash; Minggu
-                    </span>
-                    <span className="bg-yellow-pop text-ink border-2 border-ink rounded-[4px] px-2 py-0.5 text-xs font-black">
-                      17.00 &ndash; 22.00
-                    </span>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2 bg-red-100 border-2 border-ink rounded-[6px] px-3 py-1.5 text-red-950">
-                    <span className="text-xs sm:text-sm font-extrabold">
-                      Hari Senin
-                    </span>
-                    <span className="text-xs font-black px-2 py-0.5 bg-white border-2 border-ink rounded-[4px]">
-                      Libur
-                    </span>
-                  </div>
-                </div>
+                <p className="text-sm font-bold text-[#3E0B0D]">
+                  Selasa &ndash; Minggu: 17.00 &ndash; 22.00
+                </p>
+                <p className="text-xs font-semibold text-[#D12225] mt-1">
+                  Hari Senin: Libur
+                </p>
               </div>
-
-              <p className="text-xs font-bold text-gray-700 mt-3 bg-[#FAF6EB] border-2 border-ink rounded-[6px] px-2.5 py-1.5">
-                Drop-off sepatu, tas, &amp; topi langsung diterima saat jam buka operasional.
+              <p className="text-xs text-[#6E0F12] leading-relaxed">
+                Antar langsung ke workshop bisa selama jam operasional buka.
               </p>
             </div>
 
-            {/* Card 2: Kanal Resmi & Kontak Langsung */}
-            <div className="cascade-item bg-white border-2 border-ink rounded-[8px] p-4 flex flex-col justify-between shadow-[3px_3px_0px_0px_#111111]"> {/* taste-skill-ignore */}
+            {/* Kontak Workshop */}
+            <div className="bento-module !p-4 sm:!p-5 flex flex-col justify-between gap-3">
               <div>
-                <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b-2 border-ink">
-                  <h4 className="text-sm font-black text-ink">
-                    Hubungi &amp; Ikuti Kami
-                  </h4>
-                  <span className="bg-brand-red text-white text-xs font-black px-2 py-0.5 rounded-[4px] border-2 border-ink">
-                    Kontak
+                <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#3E0B0D]/20">
+                  <h3 className="font-retro text-xs sm:text-sm font-bold text-[#D12225] uppercase tracking-[0.04em]">
+                    Kontak &amp; Lokasi
+                  </h3>
+                  <span className="retro-tag-cream text-[10px] px-2.5 py-0.5">
+                    Resmi
                   </span>
                 </div>
+                <p className="text-xs font-bold text-[#3E0B0D] mb-1">
+                  {WORKSHOP_CONTACT.address}
+                </p>
+                <p className="text-xs text-[#6E0F12] leading-relaxed">
+                  Kirim foto barang lewat WhatsApp atau cek rute workshop langsung di Google Maps.
+                </p>
+              </div>
 
-                <div className="flex flex-col gap-2">
-                  {/* WhatsApp Directory Row */}
+              <div className="flex flex-col gap-2">
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group retro-pill-red p-1.5 pl-4 text-xs"
+                >
+                  <span>WA: 0853-4808-5177</span>
+                  <span
+                    aria-hidden="true"
+                    className="w-7 h-7 rounded-full border border-[#3E0B0D] bg-[#F4ECCB] text-[#D12225] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform"
+                  >
+                    <RetroArrow className="w-3 h-3" />
+                  </span>
+                </a>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <CopyPill
+                    value={WORKSHOP_CONTACT.waNumberDisplay}
+                    label="Salin WA"
+                    className="w-full"
+                  />
+                  <CopyPill
+                    value={WORKSHOP_CONTACT.address}
+                    label="Salin Alamat"
+                    className="w-full"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
                   <a
-                    href={waUrl}
+                    href={WORKSHOP_CONTACT.igUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-2.5 bg-[#25D366] hover:bg-yellow-pop text-ink border-2 border-ink rounded-[6px] px-3 py-2 shadow-[2px_2px_0px_0px_#111111] active:translate-x-[1px] active:translate-y-[1px] transition-all" /* taste-skill-ignore */
+                    className="rounded-full border-[1.5px] border-[#3E0B0D] bg-[#DBCC95] hover:bg-[#F4ECCB] px-3 py-2 min-h-[40px] inline-flex items-center justify-center text-center text-[11px] font-bold text-[#3E0B0D] truncate transition-colors"
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-7 h-7 rounded-[5px] bg-white border-2 border-ink flex items-center justify-center shrink-0 font-black text-xs">
-                        WA
-                      </span>
-                      <div className="flex flex-col min-w-0">
-                        <span className="text-xs font-bold text-ink/80 leading-none">
-                          WhatsApp Konsultasi
-                        </span>
-                        <strong className="text-xs sm:text-sm font-black text-ink truncate mt-0.5">
-                          0853-4808-5177
-                        </strong>
-                      </div>
-                    </div>
-                    <span className="w-6 h-6 rounded-[4px] bg-white border-2 border-ink flex items-center justify-center text-xs font-black shrink-0 group-hover:translate-x-0.5 transition-transform">
-                      &rarr;
-                    </span>
+                    {WORKSHOP_CONTACT.igHandle}
                   </a>
-
-                  {/* Instagram Directory Row */}
-                  <a
-                    href="https://www.instagram.com/sinisudah.kusikat"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-2.5 bg-[#FAF6EB] hover:bg-yellow-pop text-ink border-2 border-ink rounded-[6px] px-3 py-2 shadow-[2px_2px_0px_0px_#111111] active:translate-x-[1px] active:translate-y-[1px] transition-all" /* taste-skill-ignore */
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-7 h-7 rounded-[5px] bg-brand-red text-white border-2 border-ink flex items-center justify-center shrink-0 font-black text-xs">
-                        IG
-                      </span>
-                      <div className="flex flex-col min-w-0">
-                        <span className="text-xs font-bold text-gray-600 leading-none">
-                          Instagram Resmi
-                        </span>
-                        <strong className="text-xs sm:text-sm font-black text-ink truncate mt-0.5">
-                          @sinisudah.kusikat
-                        </strong>
-                      </div>
-                    </div>
-                    <span className="w-6 h-6 rounded-[4px] bg-white border-2 border-ink flex items-center justify-center text-xs font-black shrink-0 group-hover:translate-x-0.5 transition-transform">
-                      &rarr;
-                    </span>
-                  </a>
-
-                  {/* Google Maps Row */}
                   <a
                     href={mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-2.5 bg-[#FAF6EB] hover:bg-yellow-pop text-ink border-2 border-ink rounded-[6px] px-3 py-2 shadow-[2px_2px_0px_0px_#111111] active:translate-x-[1px] active:translate-y-[1px] transition-all" /* taste-skill-ignore */
+                    className="rounded-full border-[1.5px] border-[#3E0B0D] bg-[#DBCC95] hover:bg-[#F4ECCB] px-3 py-2 min-h-[40px] inline-flex items-center justify-center gap-1 text-center text-[11px] font-bold text-[#D12225] truncate transition-colors"
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-7 h-7 rounded-[5px] bg-yellow-pop text-ink border-2 border-ink flex items-center justify-center shrink-0 font-black text-xs">
-                        PIN
-                      </span>
-                      <div className="flex flex-col min-w-0">
-                        <span className="text-xs font-bold text-gray-600 leading-none">
-                          Titik Workshop
-                        </span>
-                        <strong className="text-xs sm:text-sm font-black text-ink truncate mt-0.5">
-                          Google Maps Balikpapan
-                        </strong>
-                      </div>
-                    </div>
-                    <span className="w-6 h-6 rounded-[4px] bg-white border-2 border-ink flex items-center justify-center text-xs font-black shrink-0 group-hover:translate-x-0.5 transition-transform">
-                      &rarr;
-                    </span>
+                    <span>Google Maps</span>
+                    <RetroArrow className="w-2.5 h-2.5 shrink-0" />
                   </a>
                 </div>
               </div>
             </div>
 
-            {/* Card 3: Navigasi Cepat & Back to Top */}
-            <div className="cascade-item bg-white border-2 border-ink rounded-[8px] p-4 flex flex-col justify-between shadow-[3px_3px_0px_0px_#111111]"> {/* taste-skill-ignore */}
-              <div>
-                <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b-2 border-ink">
-                  <h4 className="text-sm font-black text-ink">
-                    Navigasi Cepat
-                  </h4>
-                  <span className="bg-[#FAF6EB] text-ink text-xs font-black px-2 py-0.5 rounded-[4px] border-2 border-ink">
-                    Menu
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2">
-                  {quickLinks.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="bg-[#FAF6EB] hover:bg-yellow-pop text-ink border-2 border-ink rounded-[6px] px-2.5 py-2 text-xs font-extrabold flex items-center justify-between gap-1 shadow-[1.5px_1.5px_0px_0px_#111111] active:translate-x-[1px] active:translate-y-[1px] transition-all" /* taste-skill-ignore */
-                    >
-                      <span className="truncate">{item.label}</span>
-                      <span className="text-xs font-black shrink-0">&rarr;</span>
-                    </Link>
-                  ))}
-                </div>
+            {/* Menu Halaman */}
+            <div className="bento-module !p-4 sm:!p-5 flex flex-col justify-between gap-3">
+              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#3E0B0D]/20">
+                <h3 className="font-retro text-xs sm:text-sm font-bold text-[#D12225] uppercase tracking-[0.04em]">
+                  Halaman
+                </h3>
+                <span className="retro-tag-cream text-[10px] px-2.5 py-0.5">
+                  Menu
+                </span>
               </div>
 
-              <Link
-                href="#hero"
-                className="mt-3 w-full bg-ink hover:bg-yellow-pop text-white hover:text-ink border-2 border-ink rounded-[6px] py-2 px-3 text-xs font-black flex items-center justify-center gap-2 shadow-[2px_2px_0px_0px_#111111] active:translate-x-[1px] active:translate-y-[1px] transition-all" /* taste-skill-ignore */
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { label: "Beranda", href: "/" },
+                  { label: "Paket Harga", href: "/layanan" },
+                  { label: "Galeri Foto", href: "/galeri" },
+                  { label: "Lokasi & FAQ", href: "/lokasi" },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="rounded-full border border-[#3E0B0D]/60 bg-[#DBCC95] hover:bg-[#F4ECCB] px-3 py-2 min-h-[40px] text-xs font-bold text-[#3E0B0D] flex items-center justify-between gap-1 transition-colors"
+                  >
+                    <span className="truncate font-retro font-bold">{item.label}</span>
+                    <RetroArrow className="w-2.5 h-2.5 shrink-0" />
+                  </Link>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={scrollToTop}
+                className="w-full retro-pill-dark py-2.5 min-h-[40px] px-4 text-xs"
               >
                 <span>Kembali ke Atas</span>
                 <span aria-hidden="true">&uarr;</span>
-              </Link>
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Framed Neubrutalist Copyright Bar */}
-        <div className="mt-5 bg-white border-2.5 border-ink rounded-[8px] px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs font-extrabold text-ink shadow-[4px_4px_0px_0px_#111111]"> {/* taste-skill-ignore */}
+        {/* Copyright */}
+        <div className="mt-5 px-2 pb-6 sm:pb-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs font-medium text-[#F4ECCB]/95">
           <p>
-            &copy; 2026{" "}
-            <span className="bg-yellow-pop px-1.5 py-0.5 rounded-[4px] border border-ink font-black">
-              Sinisudah.Kusikat
-            </span>{" "}
+            &copy; 2026 <strong className="font-bold">Sinisudah.Kusikat</strong>{" "}
             Balikpapan. Seluruh hak cipta dilindungi.
           </p>
-          <p className="inline-flex items-center gap-1.5 text-ink font-black">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-red border border-ink inline-block" />
+          <p className="inline-flex items-center gap-2 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#EB9326]" />
             <span>Balikpapan, Kalimantan Timur</span>
           </p>
+        </div>
+      </div>
+
+      {/* Monumental Aged Cream Bottom Wordmark (above sunburst rays, clean mobile margin) */}
+      <div
+        aria-hidden="true"
+        className="relative z-10 w-full overflow-hidden select-none pointer-events-none px-2 sm:px-4 pt-1 pb-4 sm:pb-2"
+      >
+        <div
+          className="font-display text-[17.5vw] sm:text-[18vw] xl:text-[17.5vw] leading-[0.92] tracking-[0.01em] text-[#E8DCB0] uppercase whitespace-nowrap text-center"
+          style={{
+            WebkitTextStroke: "0.032em #3E0B0D",
+            paintOrder: "stroke fill",
+            textShadow: "0.035em 0.04em 0px #3E0B0D",
+          }}
+        >
+          KUSIKAT
         </div>
       </div>
     </footer>

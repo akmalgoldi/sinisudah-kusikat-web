@@ -1,35 +1,40 @@
-import { Header } from "@/components/Header";
+import React from "react";
+import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { Ticker } from "@/components/Ticker";
 import { Stats } from "@/components/Stats";
-import { Services } from "@/components/Services";
-import { Comparison } from "@/components/Comparison";
-import { Gallery } from "@/components/Gallery";
-import { Testimonials } from "@/components/Testimonials";
-import { Pickup } from "@/components/Pickup";
-import { Faq } from "@/components/Faq";
-import { Location } from "@/components/Location";
-import { Footer } from "@/components/Footer";
-import { MotionObserver } from "@/components/MotionObserver";
+import { PageCtaStrip } from "@/components/PageCtaStrip";
+import { StickyCurtain } from "@/components/StickyCurtain";
 
-export default function Home() {
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col min-h-[100dvh] w-full">
-      <MotionObserver />
-      <Header />
-      <main className="flex-1 w-full overflow-x-clip">
-        <Hero />
-        <Ticker />
-        <Stats />
-        <Services />
-        <Comparison />
-        <Gallery />
-        <Testimonials />
-        <Pickup />
-        <Faq />
-        <Location />
-      </main>
-      <Footer />
-    </div>
+    <main id="main-content" className="flex-1 w-full">
+      <div className="relative z-0">
+        <StickyCurtain
+          zIndex={1}
+          framedTop={false}
+          recedeScale
+          surfaceBgClass="bg-vintage-cream-grid"
+        >
+          <Hero />
+        </StickyCurtain>
+
+        {/* Single covering curtain over Hero; regular clean page flow below */}
+        <div className="relative z-[2] rounded-t-[22px] sm:rounded-t-[30px] border-t-[1.5px] border-[#3E0B0D] bg-[#DBCC95] shadow-[0_-6px_18px_rgba(62,11,13,0.14)] overflow-clip">
+          <Ticker />
+          <Stats />
+          <PageCtaStrip
+            title="Mau Cuci Sekarang?"
+            description="Kirim foto sepatu, tas, atau topimu lewat WhatsApp — admin bantu cek paket terbaik & jadwal jemput."
+          />
+        </div>
+      </div>
+    </main>
   );
 }

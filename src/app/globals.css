@@ -4,15 +4,27 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.25rem;
     overflow-x: clip;
   }
 
+  section[id],
+  div[id] {
+    scroll-margin-top: 5.25rem;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  [role="slider"]:focus-visible {
+    outline: 2px solid #3E0B0D;
+    outline-offset: 2px;
+  }
+
   body {
-    background-color: #FAF6EB;
-    color: #111111;
-    font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #DBCC95;
+    color: #6E0F12;
+    font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100dvh;
@@ -23,49 +35,146 @@
 }
 
 /* ==========================================================================
-   NEUBRUTALISM ARCHITECTURAL BACKGROUND PATTERNS
-   Cohesive warm workshop palette (#FAF6EB, #FFF5C2, #FDECEC, #F4EBDC, #FFE600)
-   with crisp #111111 ink geometric textures.
+   RETRO VINTAGE DINER EDITORIAL SURFACES
+   Sampled Reference Cream #DBCC95 / Soft #E8DCB0 / Ivory #F4ECCB,
+   Vintage Red #D12225, Deep Maroon Ink #6E0F12, Vintage Amber #E08B22.
    ========================================================================== */
 
-/* 1. Crisp Dot Matrix (Hero, Gallery) */
-.bg-neo-dots {
-  background-image: radial-gradient(rgba(17, 17, 17, 0.16) 1.35px, transparent 1.35px);
-  background-size: 22px 22px;
-}
-
-/* 2. Dense Dot Matrix for Yellow Pop surfaces (Pickup) */
-.bg-neo-dots-strong {
-  background-image: radial-gradient(rgba(17, 17, 17, 0.2) 1.5px, transparent 1.5px);
-  background-size: 20px 20px;
-}
-
-/* 3. Workshop Blueprint Square Grid (Services, FAQ, Location) */
-.bg-neo-grid {
+/* Unified Real Vintage Cotton Paper Surface System (zero fake dots, zero graph squares, GPU-cached) */
+.bg-vintage-cream-grid {
+  background-color: #DBCC95;
   background-image:
-    linear-gradient(to right, rgba(17, 17, 17, 0.065) 1.5px, transparent 1.5px),
-    linear-gradient(to bottom, rgba(17, 17, 17, 0.065) 1.5px, transparent 1.5px);
-  background-size: 28px 28px;
+    radial-gradient(ellipse 96% 90% at 50% 42%, rgba(244, 236, 203, 0.22) 0%, transparent 62%, rgba(110, 15, 18, 0.16) 100%),
+    url("/assets/images/tex-paper-cream.webp");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 512px 512px;
 }
 
-/* 4. Technical Dual-Grid + Sub-dots (Stats, Testimonials) */
-.bg-neo-blueprint {
+.bg-vintage-soft-dots {
+  background-color: #E8DCB0;
   background-image:
-    radial-gradient(rgba(17, 17, 17, 0.18) 1.25px, transparent 1.25px),
-    linear-gradient(to right, rgba(17, 17, 17, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
+    radial-gradient(ellipse 96% 90% at 50% 45%, rgba(244, 236, 203, 0.2) 0%, transparent 66%, rgba(110, 15, 18, 0.14) 100%),
+    url("/assets/images/tex-paper-soft.webp");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 512px 512px;
 }
 
-/* 5. Diagonal Drafting Lines (Comparison) */
-.bg-neo-diagonal {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(17, 17, 17, 0.045) 0px,
-    rgba(17, 17, 17, 0.045) 2px,
-    transparent 2px,
-    transparent 16px
-  );
+.bg-vintage-red-halftone {
+  background-color: #D12225;
+  background-image:
+    radial-gradient(ellipse 96% 90% at 50% 42%, rgba(235, 147, 38, 0.06) 0%, transparent 58%, rgba(62, 11, 13, 0.34) 100%),
+    url("/assets/images/tex-paper-red.webp");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 512px 512px;
+}
+
+.bg-vintage-red-stripes {
+  background-color: #D12225;
+  background-image:
+    radial-gradient(ellipse 100% 92% at 50% 50%, rgba(235, 147, 38, 0.05) 0%, transparent 60%, rgba(62, 11, 13, 0.3) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(110, 15, 18, 0.12) 0px,
+      rgba(110, 15, 18, 0.12) 22px,
+      transparent 22px,
+      transparent 44px
+    ),
+    url("/assets/images/tex-paper-red.webp");
+  background-repeat: no-repeat, repeat, repeat;
+  background-size: 100% 100%, auto, 512px 512px;
+}
+
+.bg-vintage-crimson-paper {
+  background-color: #6E0F12;
+  background-image:
+    radial-gradient(ellipse 98% 92% at 45% 45%, rgba(235, 147, 38, 0.05) 0%, transparent 60%, rgba(62, 11, 13, 0.38) 100%),
+    url("/assets/images/tex-paper-crimson.webp");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 512px 512px;
+}
+
+/* Polished Retro Aged Cream Sunburst Using #DBCC95 + Lighter/Darker Aged Paper */
+.bg-hero-sunburst {
+  background-color: #DBCC95;
+  background-image:
+    radial-gradient(ellipse 64% 54% at 50% 44%, rgba(232, 220, 176, 0.55) 0%, rgba(232, 220, 176, 0) 76%),
+    radial-gradient(ellipse 100% 94% at 50% 48%, transparent 56%, rgba(122, 92, 46, 0.14) 100%),
+    repeating-conic-gradient(
+      from -5deg at 50% 44%,
+      rgba(244, 236, 203, 0.36) 0deg 10deg,
+      rgba(182, 162, 104, 0.16) 10deg 20deg
+    );
+}
+
+@media (max-width: 767.98px) {
+  .bg-hero-sunburst {
+    background-image:
+      radial-gradient(ellipse 74% 48% at 50% 34%, rgba(232, 220, 176, 0.52) 0%, rgba(232, 220, 176, 0) 78%),
+      radial-gradient(ellipse 100% 94% at 50% 44%, transparent 60%, rgba(122, 92, 46, 0.12) 100%),
+      repeating-conic-gradient(
+        from -5deg at 50% 34%,
+        rgba(244, 236, 203, 0.36) 0deg 11.25deg,
+        rgba(182, 162, 104, 0.15) 11.25deg 22.5deg
+      );
+  }
+}
+
+/* Crisp Sunday Railway / Club 80s Outlined Retro Display Typography */
+.retro-block-type {
+  -webkit-text-stroke: 0.055em #3E0B0D;
+  paint-order: stroke fill;
+  text-shadow: 0.048em 0.055em 0px #3E0B0D;
+}
+
+.retro-heading-red {
+  -webkit-text-stroke: 0.038em #3E0B0D;
+  paint-order: stroke fill;
+  text-shadow: 0.04em 0.048em 0px #3E0B0D;
+}
+
+.retro-heading-cream {
+  -webkit-text-stroke: 0.042em #3E0B0D;
+  paint-order: stroke fill;
+  text-shadow: 0.045em 0.052em 0px #3E0B0D;
+}
+
+@layer components {
+  .bento-master {
+    @apply rounded-[20px] border-[1.5px] border-[#3E0B0D] bg-[#DBCC95] text-[#6E0F12] p-5 sm:p-8 shadow-retro-lg;
+  }
+
+  .bento-module {
+    @apply rounded-[14px] border-[1.5px] border-[#3E0B0D]/75 bg-[#E8DCB0] text-[#6E0F12] p-5 sm:p-6 shadow-retro-xs;
+  }
+
+  .retro-pill-red {
+    @apply inline-flex items-center justify-between gap-3 rounded-full border-[1.5px] border-[#3E0B0D] bg-[#D12225] text-[#F4ECCB] font-bold uppercase tracking-[0.05em] shadow-retro-sm hover:bg-[#6E0F12] hover:-translate-y-0.5 hover:shadow-retro active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-150;
+  }
+
+  .retro-pill-cream {
+    @apply inline-flex items-center justify-between gap-3 rounded-full border-[1.5px] border-[#3E0B0D] bg-[#E8DCB0] text-[#3E0B0D] font-bold uppercase tracking-[0.05em] shadow-retro-sm hover:bg-[#F4ECCB] hover:-translate-y-0.5 hover:shadow-retro active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-150;
+  }
+
+  .retro-pill-ivory {
+    @apply inline-flex items-center justify-between gap-3 rounded-full border-[1.5px] border-[#3E0B0D] bg-[#F4ECCB] text-[#D12225] font-bold uppercase tracking-[0.05em] shadow-retro-sm hover:bg-[#E8DCB0] hover:-translate-y-0.5 hover:shadow-retro active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-150;
+  }
+
+  .retro-pill-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#3E0B0D] bg-[#6E0F12] text-[#F4ECCB] font-bold uppercase tracking-[0.06em] shadow-retro-sm hover:bg-[#3E0B0D] hover:-translate-y-0.5 hover:shadow-retro active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-150;
+  }
+
+  .retro-tag-amber {
+    @apply inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#3E0B0D] bg-[#EB9326] text-[#3E0B0D] font-bold uppercase tracking-wider shadow-retro-xs;
+  }
+
+  .retro-tag-cream {
+    @apply inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#3E0B0D] bg-[#F4ECCB] text-[#3E0B0D] font-bold uppercase tracking-wider shadow-retro-xs;
+  }
+}
+
+/* Editorial crimson wash for real workshop thumbnails without muddiness */
+.editorial-photo-tint {
+  filter: sepia(18%) contrast(104%) saturate(102%);
 }
 
 @keyframes ticker-slide {
@@ -79,208 +188,457 @@
 
 .animate-ticker {
   display: inline-flex;
-  animation: ticker-slide 32s linear infinite;
+  animation: ticker-slide 34s linear infinite;
   will-change: transform;
 }
 
-@keyframes sneakerFloat {
-  0%, 100% {
-    transform: translateY(0);
+.ticker-wrap:hover .animate-ticker,
+.ticker-wrap:active .animate-ticker {
+  animation-play-state: paused;
+}
+
+/* Tactile Retro Rubber-Stamp Pop (always visible on frame 0) */
+@keyframes stampPop {
+  0% {
+    transform: scale(1.14) rotate(-5deg);
   }
-  50% {
-    transform: translateY(-8px);
+  55% {
+    transform: scale(0.96) rotate(1.5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
   }
 }
 
-.animate-sneaker-float {
-  animation: sneakerFloat 4s ease-in-out infinite;
+.stamp-pop {
+  animation: stampPop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stamp-hover {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+
+.stamp-hover:hover {
+  transform: translateY(-2px) rotate(-1.5deg);
+}
+
+/* Staggered Gallery Filter Card Pop (no opacity: 0 waiting trap) */
+@keyframes galleryCardPop {
+  from {
+    opacity: 0.92;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.gallery-card-pop {
+  animation: galleryCardPop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Interactive Hero Bubble Pop & Respawn */
+@keyframes bubblePopOut {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.38);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes bubbleRayBurst {
+  0% {
+    transform: scale(0.35);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes bubbleRespawn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.bubble-pop-out {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubblePopOut 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bubble-ray-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubbleRayBurst 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bubble-respawn {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubbleRespawn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Retro Lightbox Entrance */
+@keyframes retroModalIn {
+  from {
+    opacity: 0.85;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.retro-modal-in {
+  animation: retroModalIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Vintage scalloped awning edge (transparent bottom lets underlying paper texture show through) */
+.retro-scallop-edge {
+  height: 14px;
+  width: 100%;
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: 36px 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14' viewBox='0 0 36 14'%3E%3Cpath d='M0 0 H36 V3 A18 11 0 0 1 0 3 Z' fill='%236E0F12'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+@keyframes heroSwishPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(2px, -2px, 0);
+  }
+}
+
+.animate-hero-swish {
+  animation: heroSwishPulse 1.9s ease-in-out infinite;
+}
+
+@keyframes bubbleRiseA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(2px, -6px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes bubbleRiseB {
+  0%, 100% {
+    transform: translate3d(0, 2px, 0) scale(0.96);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(-2px, -7px, 0) scale(1.05);
+    opacity: 1;
+  }
+}
+
+.animate-bubble-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubbleRiseA 3.1s ease-in-out infinite;
+}
+
+.animate-bubble-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubbleRiseB 3.7s ease-in-out infinite;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    transform: scale(0.9) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.14) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.animate-sparkle-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkleTwinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes heroLetterBounce {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  40% {
+    transform: translate3d(0, -10px, 0) scale(1.08) rotate(var(--letter-tilt, 3deg));
+  }
+  75% {
+    transform: translate3d(0, 2px, 0) scale(0.98) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.hero-letter {
+  display: inline-block;
+  transition:
+    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 190ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.hero-letter:hover {
+  transform: translate3d(0, -7px, 0) scale(1.07) rotate(var(--letter-tilt, 3deg));
+  text-shadow:
+    0.06em 0.085em 0px #3E0B0D,
+    0.095em 0.12em 0px rgba(235, 147, 38, 0.9);
+}
+
+.hero-letter-hop {
+  animation: heroLetterBounce 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* ==========================================================================
-   NEUBRUTALIST SCROLL CHOREOGRAPHY (60FPS GPU-ACCELERATED)
-   Layer 1: Section Header & Tactile Sticker Pop (.reveal-header + .sticker-pop)
-   Layer 2: 3D Card Pop & Hard-Shadow Grow (.reveal)
-   Layer 3: Sequential Point Cascade (.cascade-item)
+   INSTANT-READY ROUTE TRANSITION & REDUCED-JANK MICRO-MOTION
+   Sections always render visible on frame 0 (no hidden opacity: 0 waiting traps);
+   only subtle route-change settle and intentional hover/scroll interactions animate.
    ========================================================================== */
 
-/* Layer 1: Section Headers & Sticker Slap */
-.reveal-header {
-  opacity: 0;
-  translate: 0 22px;
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes route-enter {
+  from {
+    opacity: 0.94;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.reveal-header:not(.is-visible) {
-  will-change: translate, opacity;
+.animate-route-enter {
+  animation: route-enter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.reveal-header.is-visible {
-  opacity: 1;
-  translate: 0 0;
+@keyframes route-progress {
+  0% {
+    width: 14%;
+  }
+  50% {
+    width: 68%;
+  }
+  100% {
+    width: 88%;
+  }
 }
 
-.reveal-header .sticker-pop {
-  opacity: 0;
-  translate: 0 10px;
-  scale: 0.86;
-  rotate: -5deg;
-  transition:
-    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
-    translate 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s,
-    scale 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s,
-    rotate 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s,
-    box-shadow 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.22s;
-}
-
-.reveal-header:not(.is-visible) .sticker-pop {
-  box-shadow: 0px 0px 0px #111111;
-  will-change: translate, scale, rotate, opacity;
-}
-
-.reveal-header.is-visible .sticker-pop {
-  opacity: 1;
-  translate: 0 0;
-  scale: 1;
-  rotate: var(--sticker-angle, 0deg);
-}
-
-/* Layer 2: 3D Card Reveal + Hard-Shadow Pop-Out */
-.reveal {
-  opacity: 0;
-  translate: 0 28px;
-  scale: 0.965;
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
-    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.14s;
-}
-
-.reveal.is-settled {
-  transition:
-    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.reveal:not(.is-visible) {
-  box-shadow: 0px 0px 0px #111111;
-  will-change: translate, scale, opacity, box-shadow;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  translate: 0 0;
-  scale: 1;
-}
-
-/* Directional Card Variants (Left / Right Lock-In) */
-.reveal-left:not(.is-visible) {
-  translate: -18px 24px;
-}
-
-.reveal-right:not(.is-visible) {
-  translate: 18px 24px;
-}
-
-/* Layer 3: Sequential Cascade Items inside Cards / Lists */
-.cascade-item {
-  opacity: 0;
-  translate: -10px 12px;
-  scale: 0.97;
-  transition:
-    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    scale 0.52s cubic-bezier(0.34, 1.56, 0.64, 1),
-    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transition-delay: calc(var(--cascade-idx, 0) * 80ms + 140ms);
-}
-
-.is-settled .cascade-item,
-.cascade-item.is-settled {
-  transition:
-    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-  transition-delay: 0ms;
-}
-
-.reveal:not(.is-visible) .cascade-item,
-.cascade-group:not(.is-visible) .cascade-item {
-  box-shadow: 0px 0px 0px #111111;
-  will-change: translate, scale, opacity;
-}
-
-.reveal.is-visible .cascade-item,
-.cascade-group.is-visible .cascade-item {
-  opacity: 1;
-  translate: 0 0;
-  scale: 1;
-}
-
-/* Hero Exit Deck / Curtain Slide-Up Transition */
-.curtain-deck {
-  opacity: 0;
-  translate: 0 32px;
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.curtain-deck:not(.is-visible) {
-  will-change: translate, opacity;
-}
-
-.curtain-deck.is-visible {
-  opacity: 1;
-  translate: 0 0;
-}
-
-.btn-candy {
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.btn-candy:hover {
-  transform: translate(-2px, -2px);
-}
-
-.btn-candy:active {
-  transform: translate(2px, 2px);
+.animate-route-progress {
+  animation: route-progress 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .card-sticker {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.2s ease;
+}
+
+@keyframes mascotScrubBounce {
+  0%, 100% {
+    transform: translate3d(-1.5px, 0px, 0) rotate(-1.4deg) scale(0.992, 1.012);
+  }
+  50% {
+    transform: translate3d(2.5px, 1.5px, 0) rotate(1.8deg) scale(1.018, 0.98);
+  }
+}
+
+@keyframes mascotScrubShadow {
+  0%, 100% {
+    transform: scaleX(0.985);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(1.025);
+    opacity: 1;
+  }
+}
+
+@keyframes mascotFoamPop {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(2px, -6px, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes mascotSitSway {
+  0%, 100% {
+    transform: translate3d(0, 1px, 0) rotate(-1.5deg) scale(1.01, 0.99);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0) rotate(1.6deg) scale(0.994, 1.014);
+  }
+}
+
+@keyframes rigEyeBlink {
+  0%, 91%, 100% {
+    opacity: 0;
+  }
+  93%, 97% {
+    opacity: 1;
+  }
+}
+
+.hero-mascot-scrub {
+  transform-origin: 48% 92%;
+  animation: mascotScrubBounce 0.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.group\/scrub:hover .hero-mascot-scrub,
+.rig-scrub-fast .hero-mascot-scrub {
+  animation-duration: 0.48s;
+}
+
+.hero-shadow-scrub {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascotScrubShadow 0.9s ease-in-out infinite;
+}
+
+.group\/scrub:hover .hero-shadow-scrub,
+.rig-scrub-fast .hero-shadow-scrub {
+  animation-duration: 0.48s;
+}
+
+.hero-foam-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascotFoamPop 1.35s ease-in-out infinite;
+}
+
+.group\/scrub:hover .hero-foam-pop,
+.rig-scrub-fast .hero-foam-pop {
+  animation-duration: 0.65s;
+}
+
+.hero-mascot-sit {
+  transform-origin: 55% 68%;
+  animation: mascotSitSway 2.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.group\/sit:hover .hero-mascot-sit,
+.rig-sit-fast .hero-mascot-sit {
+  animation-duration: 1.15s;
+}
+
+.rig-blink-a {
+  opacity: 0;
+  animation: rigEyeBlink 4.2s linear infinite;
+}
+
+.rig-blink-b {
+  opacity: 0;
+  animation: rigEyeBlink 3.7s linear infinite 1.4s;
+}
+
+/* Full-screen Mobile Menu Panel & Staggered Pill Pop-In */
+@keyframes mobileMenuPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mobileMenuPillIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.94);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.mobile-menu-panel-in {
+  animation: mobileMenuPanelIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.mobile-menu-pill-in {
+  animation: mobileMenuPillIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal-header,
-  .reveal-header .sticker-pop,
-  .cascade-item,
-  .curtain-deck {
-    opacity: 1 !important;
-    transform: none !important;
-    translate: none !important;
-    scale: none !important;
-    rotate: none !important;
-    transition: none !important;
+  .animate-route-enter,
+  .animate-route-progress,
+  .animate-ticker,
+  .animate-hero-swish,
+  .animate-bubble-a,
+  .animate-bubble-b,
+  .animate-sparkle-twinkle,
+  .hero-letter-hop,
+  .hero-mascot-scrub,
+  .hero-shadow-scrub,
+  .hero-foam-pop,
+  .hero-mascot-sit,
+  .rig-blink-a,
+  .rig-blink-b,
+  .stamp-pop,
+  .gallery-card-pop,
+  .bubble-pop-out,
+  .bubble-ray-burst,
+  .bubble-respawn,
+  .retro-modal-in,
+  .mobile-menu-panel-in,
+  .mobile-menu-pill-in {
+    animation: none !important;
   }
-  .animate-ticker {
-    animation: none;
+  .rig-blink-a,
+  .rig-blink-b {
+    opacity: 0 !important;
   }
-  .animate-sneaker-float {
-    animation: none;
-  }
-  .btn-candy {
-    transition: none;
-    transform: none !important;
-  }
+  .hero-letter,
   .card-sticker {
     transition: none;
     transform: none !important;

@@ -1,35 +1,36 @@
 "use client";
 
 import React, { useState } from "react";
+import { GroovySunburst } from "@/components/VintageDecor";
+
+const FAQS = [
+  {
+    q: "Bahan sepatu apa saja yang bisa dicuci di Sinisudah.Kusikat?",
+    a: "Hampir semua bahan bisa kami tangani, mulai dari kanvas, mesh, knit, kulit sintetis, kulit asli, suede, sampai nubuck. Sabun dan kelembutan sikatnya disesuaikan supaya bahan tetap terjaga.",
+  },
+  {
+    q: "Apakah aman buat lem sepatu dan sol putih biar tidak kuning?",
+    a: "Aman. Kami tidak merendam sepatu di ember, tidak pakai mesin cuci, dan tidak pakai deterjen baju yang keras. Pengeringannya juga di suhu ruang tanpa dijemur terik matahari langsung.",
+  },
+  {
+    q: "Bagaimana cara tanya dulu sebelum order?",
+    a: "Tinggal foto saja kondisi sepatu, tas, atau topimu (termasuk bagian yang bernoda) lalu kirim ke WhatsApp kami. Admin bantu cek paket dan estimasi biayanya sebelum barang diambil.",
+  },
+  {
+    q: "Bagaimana aturan antar-jemput di Balikpapan?",
+    a: "Untuk area jarak 1–3 km dari workshop, antar-jemput gratis tanpa minimal order. Kalau lokasimu di luar radius 3 km, ongkir dihitung menyesuaikan jarak Google Maps dan disepakati dulu di chat WA.",
+  },
+  {
+    q: "Berapa lama pengerjaan cucinya?",
+    a: "Perkiraan waktunya sekitar 1–2 hari untuk Fast Clean dan 2–4 hari untuk Deep Clean. Untuk Unyellowing & Repaint, lama pengerjaan disesuaikan kondisi bahan dan diinfokan langsung admin saat serah terima.",
+  },
+  {
+    q: "Bisa sekalian cuci tas dan topi juga?",
+    a: "Bisa! Kami terima cuci manual untuk tas ransel, sling bag, totebag kanvas, maupun berbagai model topi. Tarif dan lamanya dicek admin lewat foto WhatsApp ya.",
+  },
+];
 
 export function Faq() {
-  const faqs = [
-    {
-      q: "Bahan sepatu apa saja yang bisa dicuci di Sinisudah.Kusikat?",
-      a: "Kami melayani hampir semua material sepatu, termasuk canvas, mesh, knit, kulit sintetis, kulit asli, suede, dan nubuck. Setiap material dibersihkan menggunakan formula pembersih khusus serta bulu sikat dengan kelembutan yang disesuaikan agar serat dan warna bahan tetap awet.",
-    },
-    {
-      q: "Apakah proses cuci sepatu berisiko merusak lem atau membuat sol menguning?",
-      a: "Tidak. Kami tidak pernah merendam sepatu di dalam air atau mencuci menggunakan deterjen pakaian keras yang merusak lem. Kami juga tidak menjemur sepatu langsung di bawah terik matahari, melainkan menggunakan metode pengeringan suhu ruang yang aman untuk mencegah keretakan material dan oksidasi yellowing.",
-    },
-    {
-      q: "Bagaimana cara konsultasi kondisi sepatu, tas, atau topi sebelum memesan layanan?",
-      a: "Sangat mudah! Anda cukup mengambil foto sepatu, tas, atau topi Anda (termasuk bagian yang kotor) lalu mengirimkannya ke nomor WhatsApp resmi kami. Tim kami akan segera menganalisis tingkat kekotoran, merekomendasikan layanan yang paling tepat, serta mengonfirmasi estimasi biayanya.",
-    },
-    {
-      q: "Bagaimana ketentuan layanan Pick-up & Delivery (Antar-Jemput)?",
-      a: "Layanan antar-jemput Gratis untuk jarak 1–3 km dari workshop Sinisudah.Kusikat di Balikpapan. Untuk lokasi di luar radius 1–3 km, ongkos antar-jemput akan disesuaikan secara transparan berdasarkan jarak tempuh Anda dan dikonfirmasi langsung oleh admin via WhatsApp sebelum penjemputan.",
-    },
-    {
-      q: "Berapa lama estimasi pengerjaan cuci sepatu saya?",
-      a: "Gambaran umum estimasi waktu adalah 1–2 hari untuk layanan Fast Clean dan 2–4 hari untuk Deep Clean. Untuk paket Unyellowing dan Repaint khusus, estimasi final akan diinformasikan dan dikonfirmasi langsung oleh admin saat hendak menyerahkan sepatu sesuai antrean dan tingkat kebutuhan pengerjaan.",
-    },
-    {
-      q: "Apakah Sinisudah.Kusikat juga menerima cuci tas dan topi?",
-      a: "Ya! Selain sepatu, kami juga melayani cuci manual untuk berbagai jenis tas (ransel, sling bag, totebag, hingga bahan kanvas atau kulit) dan topi (baseball cap, snapback, bucket hat, dan lainnya). Untuk informasi tarif dan estimasi pengerjaan, silakan kirimkan foto tas atau topi Anda via WhatsApp agar langsung dicek dan dikonfirmasi oleh admin.",
-    },
-  ];
-
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
@@ -37,82 +38,88 @@ export function Faq() {
   };
 
   return (
-    <section id="faq" className="relative bg-[#F3E9D2] bg-neo-grid border-b-3 border-ink py-16 md:py-24 px-4 sm:px-6 lg:px-8 w-full overflow-hidden">
-      {/* Neubrutalist Decorative Background Shapes */}
-      <div
-        aria-hidden="true"
-        data-parallax="-0.1"
-        className="hidden sm:block pointer-events-none select-none absolute top-14 right-8 w-12 h-12 bg-yellow-pop border-2.5 border-ink rounded-[6px] rotate-12 shadow-neo-xs"
-      />
-      <div
-        aria-hidden="true"
-        data-parallax="0.1"
-        className="hidden sm:block pointer-events-none select-none absolute bottom-14 left-8 w-12 h-12 bg-brand-red border-2.5 border-ink rounded-[6px] -rotate-12 shadow-neo-xs"
-      />
-
-      <div className="max-w-[820px] mx-auto relative z-10">
-        <div className="reveal-header text-center mb-12">
-          <div className="sticker-pop inline-flex items-center gap-2 bg-white text-ink border-2 border-ink px-3 py-1 rounded-[6px] shadow-neo-xs font-black text-xs mb-3">
-            <span className="w-2 h-2 rounded-full bg-brand-red border border-ink" />
-            <span>06 // PUSAT INFORMASI</span>
+    <section
+      id="faq"
+      className="relative bg-vintage-cream-grid border-b border-[#3E0B0D]/40 py-16 md:py-20 px-4 sm:px-6 lg:px-8 w-full overflow-hidden"
+    >
+      <GroovySunburst variant="cream" className="opacity-60" />
+      <div className="max-w-[920px] mx-auto relative z-10">
+        {/* Section Header */}
+        <div className="reveal-header text-center mb-9 sm:mb-11">
+          <div className="retro-tag-amber px-3.5 py-1 text-[11px] mb-3.5">
+            <span className="w-2 h-2 rounded-full bg-[#D12225]" />
+            <span>03 // Tanya Jawab</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-ink tracking-tight uppercase">
-            TANYA JAWAB{" "}
-            <span className="sticker-pop inline-block bg-yellow-pop text-ink px-3 py-0.5 border-2 border-ink rounded-sm shadow-neo-sm">
-              FAQ.
-            </span>
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] text-[#D12225] tracking-tight leading-[1.02] retro-heading-red">
+            Sering Ditanyakan.
           </h2>
-          <p className="text-base text-gray-800 max-w-2xl mx-auto mt-3 leading-relaxed">
-            <span className="italic font-extrabold text-red-800 mr-1.5">
-              informasi lengkap &darr;
-            </span>
-            Jawaban cepat seputar proses, bahan, dan ketentuan cuci di Sinisudah.Kusikat
+          <p className="text-sm sm:text-base text-[#6E0F12] max-w-xl mx-auto mt-3 leading-relaxed font-medium">
+            Info singkat soal cuci manual, lama pengerjaan, dan antar-jemput di
+            Balikpapan.
           </p>
         </div>
 
-        <div className="flex flex-col gap-4 reveal">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={idx}
-                className={`cascade-item border-2.5 border-ink rounded-xl overflow-hidden transition-all duration-300 shadow-neo hover:-translate-y-0.5 hover:shadow-neo-md ${
-                  isOpen ? "bg-yellow-card shadow-neo-md -translate-y-0.5" : "bg-white"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  className="w-full p-5 flex items-center justify-between gap-4 text-left font-extrabold text-ink text-base sm:text-lg cursor-pointer select-none transition-colors"
-                  aria-expanded={isOpen}
-                >
-                  <span className="leading-snug">{faq.q}</span>
-                  <span
-                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 font-black text-lg border border-ink shadow-neo-xs transition-all duration-300 ${
-                      isOpen
-                        ? "rotate-45 bg-brand-red text-white"
-                        : "rotate-0 bg-ink text-white"
-                    }`}
-                    aria-hidden="true"
-                  >
-                    +
-                  </span>
-                </button>
-
+        {/* Bento Shell Around Accordion Stack */}
+        <div className="bento-master !bg-[#E8DCB0] !p-4 sm:!p-6">
+          <div className="flex flex-col gap-3 reveal">
+            {FAQS.map((faq, idx) => {
+              const isOpen = openIndex === idx;
+              return (
                 <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  key={idx}
+                  className={`cascade-item rounded-[14px] border-[1.5px] border-[#3E0B0D] overflow-hidden transition-all duration-150 ${
+                    isOpen
+                      ? "bg-[#F4ECCB] shadow-retro-sm"
+                      : "bg-[#DBCC95] hover:bg-[#F4ECCB]/70"
                   }`}
                 >
-                  <div className="overflow-hidden">
-                    <div className="px-5 pb-5 pt-1 text-base text-gray-900 leading-relaxed max-w-[65ch]">
-                      {faq.a}
+                  <button
+                    type="button"
+                    onClick={() => toggle(idx)}
+                    className="w-full px-4 sm:px-5 py-4 sm:py-4.5 flex items-center justify-between gap-4 text-left font-bold text-[#3E0B0D] text-sm sm:text-base cursor-pointer select-none"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="leading-snug flex items-start gap-3">
+                      <span
+                        className={`text-xs font-bold mt-0.5 tabular-nums shrink-0 ${
+                          isOpen ? "text-[#D12225]" : "text-[#6E0F12]"
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span className={isOpen ? "text-[#D12225]" : "text-[#3E0B0D]"}>
+                        {faq.q}
+                      </span>
+                    </span>
+                    <span
+                      className={`w-8 h-8 rounded-full border-[1.5px] border-[#3E0B0D] shadow-retro-xs flex items-center justify-center shrink-0 font-bold text-base transition-all duration-200 ${
+                        isOpen
+                          ? "rotate-45 bg-[#D12225] text-[#F4ECCB]"
+                          : "rotate-0 bg-[#EB9326] text-[#3E0B0D]"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
+                  </button>
+
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-4 sm:px-5 pb-4 sm:pb-5 pl-11 sm:pl-12 text-sm text-[#6E0F12] leading-relaxed max-w-[68ch]">
+                        {faq.a}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

@@ -1,59 +1,37 @@
 # Sinisudah.Kusikat
 
-Website profil dan layanan untuk **Sinisudah.Kusikat**, workshop cuci dan perawatan sepatu manual di Balikpapan, Kalimantan Timur.
+Website profil dan layanan multi-halaman untuk **Sinisudah.Kusikat**, workshop cuci dan perawatan sepatu, tas, serta topi manual di Balikpapan, Kalimantan Timur.
 
 **Live:** [sinisudah-kusikat-web.vercel.app](https://sinisudah-kusikat-web.vercel.app)
-&nbsp;·&nbsp; **Dokumen:** [PRD](PRD.md) · [Spesifikasi UI & Teknis](UI-TECH-SPEC.md)
-
----
-
-## Daftar Isi
-
-- [Ringkasan](#ringkasan)
-- [Fitur](#fitur)
-- [Tech Stack](#tech-stack)
-- [Memulai](#memulai)
-- [Struktur Proyek](#struktur-proyek)
-- [Sistem Desain](#sistem-desain)
-- [Alur Kerja & Deployment](#alur-kerja--deployment)
-- [Roadmap](#roadmap)
-- [Lisensi](#lisensi)
 
 ---
 
 ## Ringkasan
 
-Sinisudah.Kusikat adalah *single-page website* yang berfungsi sebagai etalase digital workshop: menampilkan layanan dan tarif, bukti hasil pengerjaan, cakupan antar-jemput, serta jalur pemesanan langsung melalui WhatsApp.
+Sinisudah.Kusikat dibangun sebagai etalase digital yang fokus pada kecepatan akses mobile dan konversi WhatsApp: menampilkan tarif transparan, bukti hasil *before–after*, dokumentasi serah terima asli, zona antar-jemput, FAQ, dan lokasi workshop.
 
-Fokus utama proyek ini:
-
-- **Konversi cepat** — setiap layanan terhubung ke WhatsApp dengan pesan yang sudah terisi sesuai konteks.
-- **Mobile-first** — dioptimalkan untuk layar 360–420 px dan penggunaan satu tangan.
-- **Transparansi** — tarif, estimasi waktu, dan biaya antar-jemput disampaikan secara jelas.
-- **Ringan** — halaman utama di-*prerender* secara statis dengan First Load JS sekitar 123 kB.
+- **Multi-page terstruktur** — `/`, `/layanan`, `/galeri`, `/lokasi`, ditambah halaman `404` kustom.
+- **Mobile-first** — diuji lintas viewport 360px hingga 1440px tanpa *horizontal overflow*.
+- **Konversi cepat** — CTA terarah ke WhatsApp (`0853-4808-5177`) dengan pesan konteks yang rapi.
+- **Ringan & statis** — seluruh halaman di-*prerender* secara statis (First Load JS `/` sekitar `114 kB`).
 
 ---
 
-## Fitur
+## Halaman & Fitur
 
-| Bagian | Deskripsi |
+| Rute | Isi Utama |
 | :--- | :--- |
-| **Header** | Navigasi *sticky* dengan status jam operasional (WITA) dan menu hamburger di perangkat mobile. |
-| **Hero** | Headline dengan animasi ketik, CTA utama, dan inspektor sepatu interaktif (tampilan kotor/bersih dengan titik penjelasan). |
-| **Layanan & Tarif** | Katalog paket Fast Clean, Deep Clean, serta Unyellowing & Repaint beserta estimasi pengerjaan. |
-| **Perbandingan** | Perbandingan cuci sendiri dengan perawatan profesional. |
-| **Galeri** | Dokumentasi *before–after* asli untuk material kanvas, kulit, mesh, dan boots. |
-| **Testimoni** | Dokumentasi serah terima pelanggan dalam format kartu *story*, dapat digeser di mobile. |
-| **Antar-Jemput** | Alur pemesanan dan pembagian zona layanan di Balikpapan. |
-| **FAQ** | Tanya jawab dalam format *accordion*. |
-| **Lokasi & Kontak** | Jadwal operasional, peta Google Maps, dan kanal kontak resmi. |
+| **`/`** | Hero retro dengan maskot interaktif (gelembung sabun yang dapat diketuk), ringkasan alur order 3 langkah, CTA WhatsApp, dan footer info workshop. |
+| **`/layanan`** | Slider paket cuci sepatu (`Fast Clean`, `Deep Clean`, `Unyellowing & Repaint`) serta informasi cuci tas & topi manual. |
+| **`/galeri`** | Filter kategori (`Semua`, `Sepatu`, `Tas & Topi`) untuk 8 pasang perbandingan *before–after* interaktif, *lightbox* zoom, dan 4 kartu dokumentasi serah terima pelanggan. |
+| **`/lokasi`** | Pembagian 3 zona antar-jemput Balikpapan, jadwal operasional WITA, *embed* Google Maps (`Jl. Lestari No. 24, Balikpapan`), tombol salin cepat, dan FAQ accordion. |
 
-**Kualitas teknis:**
+**Fitur lintas halaman:**
 
-- Animasi masuk berbasis `IntersectionObserver` yang ringan dan menghormati `prefers-reduced-motion`.
-- HTML semantik, kontras warna tinggi, dan area sentuh yang memadai.
-- Metadata SEO, `robots.txt`, dan `sitemap.xml` otomatis.
-- HTTP security headers dikonfigurasi di `next.config.mjs`.
+- Header *sticky* dengan indikator status buka/tutup real-time WITA dan menu mobile layar penuh beranimasi *stagger* dengan *scroll lock*.
+- Transisi antar halaman ringan (`NavigationTransition`) dengan hormat penuh terhadap `prefers-reduced-motion`.
+- SEO metadata per rute, `canonical` URL, `openGraph`/`twitter` card (`og-poster.jpg`), JSON-LD `LocalBusiness`, `robots.txt`, dan `sitemap.xml`.
+- Security headers HTTP di `next.config.mjs`.
 
 ---
 
@@ -61,39 +39,47 @@ Fokus utama proyek ini:
 
 | Lapisan | Teknologi |
 | :--- | :--- |
-| Framework | [Next.js 15](https://nextjs.org/) (App Router) |
-| UI Library | [React 19](https://react.dev/) |
-| Bahasa | [TypeScript 5](https://www.typescriptlang.org/) |
-| Styling | [Tailwind CSS 3.4](https://tailwindcss.com/), class-variance-authority, tailwind-merge |
-| Tipografi | [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) via `next/font` |
-| Ikon | [Lucide React](https://lucide.dev/) dan inline SVG |
-| Hosting | [Vercel](https://vercel.com/) |
+| Framework | Next.js 15 (App Router, static prerendered) |
+| UI Library | React 19 |
+| Bahasa | TypeScript 5.7 |
+| Styling | Tailwind CSS 3.4, `class-variance-authority`, `tailwind-merge` |
+| Tipografi | `Caprasimo`, `Fraunces`, `DM Sans` via `next/font/google` |
+| Ikon | `lucide-react` & komponen ikon retro SVG (`VintageDecor.tsx`) |
+| Hosting | Vercel |
+
+---
+
+## Sistem Desain (V2 Vintage Retro)
+
+Menggunakan nuansa cetak retro tahun 1970-an dengan tekstur kertas katun asli (`public/assets/images/tex-paper-*.webp`) dan bayangan offset tegas `#3E0B0D`.
+
+| Token | Nilai | Penggunaan |
+| :--- | :--- | :--- |
+| `canvas-cream` | `#DBCC95` | Latar kertas krem utama & container bento |
+| `canvas-soft` | `#E8DCB0` | Modul kartu bagian dalam & wordmark footer |
+| `canvas-paper` | `#F4ECCB` | Teks terang di atas merah & tombol krem |
+| `brand-red` | `#D12225` | Aksen utama, heading merah, dan latar merah bergaris |
+| `brand-red-dark` | `#6E0F12` | Header, kartu *featured*, dan aksen kontras tinggi |
+| `brand-red-deep` | `#3E0B0D` | Border, outline teks, dan bayangan offset |
+| `brand-marigold` | `#EB9326` | Sorotan aktif, tag kategori, dan status buka |
 
 ---
 
 ## Memulai
 
-### Prasyarat
-
-- Node.js 18.18 atau lebih baru
-- npm (atau pnpm / yarn)
-
-### Instalasi
-
 ```bash
 git clone https://github.com/akmalgoldi/sinisudah-kusikat-web.git
 cd sinisudah-kusikat-web
 npm install
+npm run dev
 ```
 
-### Script
-
-| Perintah | Fungsi |
+| Script | Fungsi |
 | :--- | :--- |
-| `npm run dev` | Menjalankan server pengembangan di `http://localhost:3000` |
-| `npm run build` | Membuat build produksi |
+| `npm run dev` | Server pengembangan di `http://localhost:3000` (`distDir: .next-dev`) |
+| `npm run build` | Build produksi statis (`distDir: .next`) |
 | `npm run start` | Menjalankan hasil build produksi |
-| `npm run lint` | Menjalankan pemeriksaan ESLint |
+| `npx tsc --noEmit` | Pemeriksaan tipe TypeScript |
 
 ---
 
@@ -101,87 +87,44 @@ npm install
 
 ```text
 sinisudah-kusikat-web/
-├── public/
-│   └── assets/images/        # Logo, foto hero, galeri, dan testimoni
+├── public/assets/images/     # Logo, og-poster, tekstur kertas, maskot, galeri, testimoni
 ├── src/
 │   ├── app/
-│   │   ├── globals.css       # Tailwind layers, pola latar, dan animasi scroll
-│   │   ├── layout.tsx        # Root layout, font, dan metadata SEO
-│   │   ├── page.tsx          # Komposisi halaman utama
+│   │   ├── page.tsx          # Beranda (/)
+│   │   ├── layanan/page.tsx  # Paket & Harga (/layanan)
+│   │   ├── galeri/page.tsx   # Galeri & Testimoni (/galeri)
+│   │   ├── lokasi/page.tsx   # Antar-Jemput, Lokasi & FAQ (/lokasi)
 │   │   ├── not-found.tsx     # Halaman 404
+│   │   ├── layout.tsx        # Root layout, Google Fonts, SEO & JSON-LD
+│   │   ├── globals.css       # Tekstur kertas, utility retro, animasi & reduced-motion
 │   │   ├── robots.ts         # robots.txt
 │   │   └── sitemap.ts        # sitemap.xml
-│   ├── components/
-│   │   ├── Header.tsx
-│   │   ├── Hero.tsx
-│   │   ├── SneakerComparisonSlider.tsx
-│   │   ├── Ticker.tsx
-│   │   ├── Stats.tsx
-│   │   ├── Services.tsx
-│   │   ├── Comparison.tsx
-│   │   ├── Gallery.tsx
-│   │   ├── Testimonials.tsx
-│   │   ├── Pickup.tsx
-│   │   ├── Faq.tsx
-│   │   ├── Location.tsx
-│   │   ├── Footer.tsx
-│   │   ├── MotionObserver.tsx # Pengatur animasi reveal dan parallax
-│   │   └── ui/                # Komponen dasar: button, badge, card
+│   ├── components/           # Header, Hero, Services, ShoePackagesSlider, Gallery,
+│   │                         # BeforeAfterSlider, Testimonials, Pickup, Location, Faq,
+│   │                         # Footer, CopyPill, PageCtaStrip, RetroLightbox,
+│   │                         # RetroTicketEdge, NavigationTransition, StickyCurtain,
+│   │                         # Stats, Ticker, VintageDecor, ui/button.tsx
 │   └── lib/
-│       └── utils.ts           # Helper penggabungan class (cn)
-├── index.html, css/, js/, assets/   # Versi statis (mirror) tanpa framework
+│       ├── utils.ts          # Helper className (cn)
+│       └── workshop.ts       # Konstanta kontak, alamat, link WA & status WITA
+├── AGENTS.md                 # Panduan kerja & fakta resmi workshop
 ├── next.config.mjs
 ├── tailwind.config.ts
-├── PRD.md
-└── UI-TECH-SPEC.md
+└── tsconfig.json
 ```
 
 ---
 
-## Sistem Desain
+## Alur Branch & Rilis
 
-Website menggunakan gaya **Neubrutalism**: border tegas, bayangan solid tanpa blur, sudut membulat yang terukur, dan palet warna terbatas.
-
-| Token | Nilai | Penggunaan |
-| :--- | :--- | :--- |
-| `brand-red` | `#D9232E` | Warna utama merek, aksen, dan footer |
-| `yellow-pop` | `#FFE600` | Sorotan, badge, dan elemen interaktif |
-| `ink` | `#111111` | Teks, border, dan bayangan |
-| Canvas cream | `#FAF6EB` | Latar utama halaman |
-
-Token warna, ukuran border, bayangan, dan kurva animasi didefinisikan di [`tailwind.config.ts`](tailwind.config.ts). Pola latar (*dots*, *grid*, *blueprint*, *diagonal*) didefinisikan di [`src/app/globals.css`](src/app/globals.css).
+- **`staging`** — Pengembangan & preview Vercel.
+- **`main`** — Production live di Vercel (`https://sinisudah-kusikat-web.vercel.app`). Wajib lolos `npx tsc --noEmit` dan `npm run build` sebelum merge ke `main`.
 
 ---
 
-## Alur Kerja & Deployment
+## Kontak Resmi
 
-| Branch | Lingkungan | Keterangan |
-| :--- | :--- | :--- |
-| `staging` | Vercel Preview | Pengembangan dan peninjauan sebelum rilis |
-| `main` | Production | Otomatis ter-deploy ke domain utama |
-
-Alur yang disarankan:
-
-1. Kerjakan perubahan di branch `staging`.
-2. Pastikan `npm run build` berhasil tanpa error.
-3. Tinjau hasilnya di URL preview Vercel.
-4. Merge `staging` ke `main` untuk rilis ke production.
-
----
-
-## Roadmap
-
-- [x] **v1.0** — Rilis perdana: profil workshop, katalog tarif, galeri, zona antar-jemput, dan integrasi WhatsApp.
-- [ ] **v2.0** — Pembaruan desain UI/UX menyeluruh (menggantikan tampilan v1.0).
-- [ ] **v2.1** — Formulir reservasi terstruktur sebelum diarahkan ke WhatsApp.
-- [ ] **v3.0** — Pelacakan status pengerjaan sepatu (*order tracker*).
-
----
-
-## Lisensi
-
-Hak cipta © 2026 Sinisudah.Kusikat. Seluruh hak dilindungi.
-
-Kode sumber, aset visual, dan konten dalam repositori ini merupakan milik Sinisudah.Kusikat dan tidak untuk digunakan ulang tanpa izin tertulis.
-
-**Kontak:** [WhatsApp 0853-4808-5177](https://wa.me/6285348085177) · [Instagram @sinisudah.kusikat](https://www.instagram.com/sinisudah.kusikat)
+- **WhatsApp:** [0853-4808-5177](https://wa.me/6285348085177)
+- **Instagram:** [@sinisudah.kusikat](https://www.instagram.com/sinisudah.kusikat)
+- **Alamat:** Jl. Lestari No. 24, Balikpapan (`-1.200306, 116.850389`)
+- **Jam Operasional:** Selasa–Minggu, 17.00–22.00 WITA (**Senin Libur**)

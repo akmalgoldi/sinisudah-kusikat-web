@@ -1,8 +1,21 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import nextConstants from "next/constants.js";
+
+const { PHASE_DEVELOPMENT_SERVER } = nextConstants;
+
+/** @type {(phase: string) => import('next').NextConfig} */
+const nextConfig = (phase) => ({
+  distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
   reactStrictMode: true,
   images: {
     unoptimized: true,
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/favicon.ico",
+        destination: "/assets/images/favicon.png",
+      },
+    ];
   },
   async headers() {
     return [
@@ -29,6 +42,6 @@ const nextConfig = {
       },
     ];
   },
-};
+});
 
 export default nextConfig;
